@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is undirected, has no loops or multiple edges, is connected, and satisfies $|V(G)|\\ge 3$.",
+      "id": "graph-domain",
+      "lean_fragment": "  ∀ (n : ℕ), 3 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each candidate set obeys $\\varnothing\\ne S\\subsetneq V(G)$.",
+      "id": "eligible-set",
+      "lean_fragment": "    ∃ S : Finset (Fin n), S.Nonempty ∧ S ≠ Finset.univ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty proper subset $S$ of $V(G)$, let $m_S(v)$ be the multiset of shortest-path distances $d_G(v,s)$ for $s\\in S$, with one entry for each vertex of $S$.",
+      "id": "distance-multiset",
+      "lean_fragment": "private noncomputable def distanceMultiset {V : Type*} (G : SimpleGraph V) (S : Finset V)\n    (v : V) : Multiset ℕ :=\n  S.val.map (G.dist v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C_S(v)=\\{w\\in V(G)\\setminus S : m_S(w)=m_S(v)\\}.$$",
+      "id": "outside-class",
+      "lean_fragment": "/-- The class of v under distance-multiset equality in the complement of S. -/\nprivate noncomputable def outsideClass {V : Type*} [Fintype V] (G : SimpleGraph V)\n    (S : Finset V) (v : V) : Finset V := by\n  classical\n  exact (Finset.univ \\ S).filter fun w => distanceMultiset G S w = distanceMultiset G S v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiset antidimension is\n$$\\kappa(G)=\\max_{\\varnothing\\ne S\\subsetneq V(G)}\\ \\min_{v\\in V(G)\\setminus S}|C_S(v)|.$$",
+      "id": "minimum-maximum",
+      "lean_fragment": "    ∃ S : Finset (Fin n), S.Nonempty ∧ S ≠ Finset.univ ∧\n      ∀ v : Fin n, v ∉ S → 2 ≤ (outsideClass G S v).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\kappa(G)\\ge 2$ for every such graph $G$? Equivalently, must there be a nonempty proper subset $S$ for which every class outside $S$ has at least two vertices?",
+      "id": "universal-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n    ∃ S : Finset (Fin n), S.Nonempty ∧ S ≠ Finset.univ ∧\n      ∀ v : Fin n, v ∉ S → 2 ≤ (outsideClass G S v).card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f45abd84371ca368ee8bc4afc8be4887717118c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the lower bound as the existence of a nonempty proper vertex set for which every outside class has at least two vertices. In the formalized counterexample, every such set leaves a singleton class, so the graph has multiset antidimension one.",
+      "credit": "Alejandro Estrada-Moreno, Elena Fernández, Dorota Kuziak, Manuel Muñoz-Márquez, Rolando Trujillo-Rasua, and Ismael G. Yero posed the question and proved the lower bound for trees of order at least three. Trureturing formalized a connected ten-vertex counterexample.",
+      "motivation": "Grouping outside vertices by their multisets of distances to a chosen set records how many vertices share the same distance information. The question asks whether a suitable set always leaves every outside vertex indistinguishable from at least one other outside vertex in a connected graph of order at least three.",
+      "statement": "Let $G$ be a finite simple connected graph with vertex set $V(G)$ and at least three vertices. For a nonempty proper subset $S$ of $V(G)$, let $m_S(v)$ be the multiset of shortest-path distances $d_G(v,s)$ for $s\\in S$, with one entry for each vertex of $S$. For $v\\in V(G)\\setminus S$, define\n$$C_S(v)=\\{w\\in V(G)\\setminus S : m_S(w)=m_S(v)\\}.$$\nThe multiset antidimension is\n$$\\kappa(G)=\\max_{\\varnothing\\ne S\\subsetneq V(G)}\\ \\min_{v\\in V(G)\\setminus S}|C_S(v)|.$$\n\nMust $\\kappa(G)\\ge 2$ for every such graph $G$? Equivalently, must there be a nonempty proper subset $S$ for which every class outside $S$ has at least two vertices?",
+      "title": "A lower bound of two for multiset antidimension"
+    },
+    "zh": {
+      "contribution": "Lean 命题把下界写为存在一个非空真顶点集，使外部每个等价类都至少有两个顶点。形式化反例中的每个这种集合都会留下一个单元素类，因此该图的多重集反维数为一。",
+      "credit": "Alejandro Estrada-Moreno、Elena Fernández、Dorota Kuziak、Manuel Muñoz-Márquez、Rolando Trujillo-Rasua 和 Ismael G. Yero 共同提出此问，并证明了至少有三个顶点的树满足这个下界。Trureturing 形式化了一个十顶点连通反例。",
+      "motivation": "选定一个顶点集后，按到该集合的距离多重集划分外部顶点，可以知道有多少顶点共享相同的距离信息。问题是对至少有三个顶点的每个连通图，是否总能选出一个集合，使每个外部顶点都与另一个外部顶点共享这份信息。",
+      "statement": "设 $G$ 是至少有三个顶点的有限简单连通图，顶点集为 $V(G)$。对 $V(G)$ 的任一非空真子集 $S$，记 $m_S(v)$ 为 $v$ 到 $S$ 中各顶点 $s$ 的最短路距离 $d_G(v,s)$ 构成的多重集，每个顶点贡献一项。对 $v\\in V(G)\\setminus S$，定义\n$$C_S(v)=\\{w\\in V(G)\\setminus S : m_S(w)=m_S(v)\\}.$$\n图 $G$ 的多重集反维数定义为\n$$\\kappa(G)=\\max_{\\varnothing\\ne S\\subsetneq V(G)}\\ \\min_{v\\in V(G)\\setminus S}|C_S(v)|.$$\n\n任意这样的图 $G$ 是否都满足 $\\kappa(G)\\ge 2$？等价地，是否总能选出一个非空真子集 $S$，使 $S$ 外的每个等价类都至少有两个顶点？",
+      "title": "多重集反维数是否至少为二"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-145751-E785-ConnectedGraphMultisetAntidimensionAtLeastTwo",
+  "review_scope": {
+    "boundary_cases": "原文明确二顶点连通图的 κ 为一。空集合会使唯一类覆盖全图，全集没有外部类。补集为单点时类大小为一。对所选集合而言，最小类大小为二和大于二都满足阈值。",
+    "correspondence": {
+      "conclusion": "对每个合格图存在一个候选集，使补集上每个距离多重集类的大小至少为二。该存在式与 κ(G) 至少为二等价。",
+      "correspondence": "通过任意顶点双射把图重标号到 Fin n。Finset 表示候选集，其成员经 G.dist 映射并保留重数。补集的过滤给出外部等价类。两个极值的下界等价于一个存在量词后的逐类下界。",
+      "definitions": "定义 2 使用到所选集各顶点的距离多重集。第二节第二小节在补集上按多重集相等分组，以最小类大小给出固定集合的 k 值。第二节第一小节将 κ(G) 定义为可达 k 的最大值。 https://arxiv.org/html/2507.08433v1#Thmtheorem2 https://arxiv.org/html/2507.08433v1#S2.SS2.p2.1 https://arxiv.org/html/2507.08433v1#S2.SS1.p9.1",
+      "hypotheses": "图有限、无向、简单、连通，阶数至少三。候选集是非空真顶点集。距离取最短路长度。",
+      "reviewer": "site-review-5Y_rzuWtnUtFkgPq19VsWI9DFi-VL7Zj9wBMoIGUFQ0",
+      "scope": "批准冻结陈述与原论文第一版的对应。归功依据论文署名、题目登记和固定上游实现。形式化对照为静态核查，见证图的距离与类大小另行作有限复算。",
+      "source_statement": "《On the (k,ℓ)-multiset anonymity measure for social graphs》2025 年 7 月 11 日第一版，第六节第二项末句提出连通图的下界问题。第三节第一小节明确至少三个顶点，并列出二顶点的反例。冻结 README 第 5 至 10 行重述问题，第 14 行给出出处。 https://arxiv.org/html/2507.08433v1#S6.I1.i2 https://arxiv.org/html/2507.08433v1#S3.SS1.p3.1"
+    },
+    "dependencies": "冻结目标只导入 Mathlib，使用简单图、连通性、最短路距离、有限集合和多重集。Trureturing 的固定实现提供十顶点图、距离表及逐子集的单元素类检查，Solution.lean 将其否证用于冻结目标。",
+    "domains": "任意阶数至少三的有限简单连通图，任意非空真顶点集及其外部顶点。图重标号后顶点取 Fin n，最短路距离和各类大小取自然数。",
+    "nonvacuity": "三顶点路径取中点为 S，两端同处一个大小为二的类。固定实现的十顶点反例中，所有非空真顶点集都给出一个大小为一的类。",
+    "preparer": "site-publication-0f45abd84371ca368ee8bc4afc8be4887717118c",
+    "reviewer": "site-review-5Y_rzuWtnUtFkgPq19VsWI9DFi-VL7Zj9wBMoIGUFQ0",
+    "source_sha256": "053912d052acce6e20c7897b1fb828f0b941802e9d4e7b4cdab79cc387a286d7",
+    "target_digest": "d2bc5ff65a422d45e9cbf67979381c261fa0cc1df59400d141336e0ee9dcce26"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alejandro Estrada-Moreno",
+      "Elena Fernández",
+      "Dorota Kuziak",
+      "Manuel Muñoz-Márquez",
+      "Rolando Trujillo-Rasua",
+      "Ismael G. Yero"
+    ],
+    "locator": "Section Six, second item, with the order restriction from Section Three, subsection One. 第六节第二项，图的阶数范围见第三节第一小节。",
+    "path": "README.md",
+    "prior_credit": "Estrada-Moreno and coauthors posed the question and proved the lower bound for trees of order at least three. Trureturing later formalized a connected ten-vertex counterexample. Estrada-Moreno 等提出此问，并证明了至少有三个顶点的树满足该下界。Trureturing 随后形式化了一个十顶点连通反例。",
+    "revision": "0f45abd84371ca368ee8bc4afc8be4887717118c",
+    "sha256": "053912d052acce6e20c7897b1fb828f0b941802e9d4e7b4cdab79cc387a286d7"
+  },
+  "source_digest": "053912d052acce6e20c7897b1fb828f0b941802e9d4e7b4cdab79cc387a286d7",
+  "sources": {
+    "README.md": {
+      "sha256": "053912d052acce6e20c7897b1fb828f0b941802e9d4e7b4cdab79cc387a286d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate noncomputable def distanceMultiset {V : Type*} (G : SimpleGraph V) (S : Finset V)\n    (v : V) : Multiset ℕ :=\n  S.val.map (G.dist v)\n\n/-- The class of v under distance-multiset equality in the complement of S. -/\nprivate noncomputable def outsideClass {V : Type*} [Fintype V] (G : SimpleGraph V)\n    (S : Finset V) (v : V) : Finset V := by\n  classical\n  exact (Finset.univ \\ S).filter fun w => distanceMultiset G S w = distanceMultiset G S v\n\n/-- Every finite simple connected graph of order at least three has a nonempty proper\nset whose outside distance-multiset classes all contain at least two vertices.\nFin n gives a labeling of an arbitrary graph of order n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 3 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n    ∃ S : Finset (Fin n), S.Nonempty ∧ S ≠ Finset.univ ∧\n      ∀ v : Fin n, v ∉ S → 2 ≤ (outsideClass G S v).card\n",
+    "state": "preparing",
+    "target_digest": "d2bc5ff65a422d45e9cbf67979381c261fa0cc1df59400d141336e0ee9dcce26"
+  },
+  "target_id": "proposition"
+}
