@@ -9,5 +9,38 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-145751-E785-ConnectedGraphMultisetAntidimensionAtLeastTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d2bc5ff65a422d45e9cbf67979381c261fa0cc1df59400d141336e0ee9dcce26",
+      "source": {
+        "revision": "0f45abd84371ca368ee8bc4afc8be4887717118c",
+        "path": "README.md",
+        "sha256": "053912d052acce6e20c7897b1fb828f0b941802e9d4e7b4cdab79cc387a286d7",
+        "authors": [
+          "Alejandro Estrada-Moreno",
+          "Elena Fernández",
+          "Dorota Kuziak",
+          "Manuel Muñoz-Márquez",
+          "Rolando Trujillo-Rasua",
+          "Ismael G. Yero"
+        ],
+        "locator": "Section Six, second item, with the order restriction from Section Three, subsection One. 第六节第二项，图的阶数范围见第三节第一小节。",
+        "prior_credit": "Estrada-Moreno and coauthors posed the question and proved the lower bound for trees of order at least three. Trureturing later formalized a connected ten-vertex counterexample. Estrada-Moreno 等提出此问，并证明了至少有三个顶点的树满足该下界。Trureturing 随后形式化了一个十顶点连通反例。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple connected graph with vertex set $V(G)$ and at least three vertices. For a nonempty proper subset $S$ of $V(G)$, let $m_S(v)$ be the multiset of shortest-path distances $d_G(v,s)$ for $s\\in S$, with one entry for each vertex of $S$. For $v\\in V(G)\\setminus S$, define\n$$C_S(v)=\\{w\\in V(G)\\setminus S : m_S(w)=m_S(v)\\}.$$\nThe multiset antidimension is\n$$\\kappa(G)=\\max_{\\varnothing\\ne S\\subsetneq V(G)}\\ \\min_{v\\in V(G)\\setminus S}|C_S(v)|.$$\n\nMust $\\kappa(G)\\ge 2$ for every such graph $G$? Equivalently, must there be a nonempty proper subset $S$ for which every class outside $S$ has at least two vertices?",
+          "title": "A lower bound of two for multiset antidimension",
+          "value": "The question asks whether every connected graph in the stated range admits a vertex set whose outside distance-multiset classes all have size at least two. The answer determines whether the lower bound established for trees extends to all such graphs."
+        },
+        "zh": {
+          "statement": "设 $G$ 是至少有三个顶点的有限简单连通图，顶点集为 $V(G)$。对 $V(G)$ 的任一非空真子集 $S$，记 $m_S(v)$ 为 $v$ 到 $S$ 中各顶点 $s$ 的最短路距离 $d_G(v,s)$ 构成的多重集，每个顶点贡献一项。对 $v\\in V(G)\\setminus S$，定义\n$$C_S(v)=\\{w\\in V(G)\\setminus S : m_S(w)=m_S(v)\\}.$$\n图 $G$ 的多重集反维数定义为\n$$\\kappa(G)=\\max_{\\varnothing\\ne S\\subsetneq V(G)}\\ \\min_{v\\in V(G)\\setminus S}|C_S(v)|.$$\n\n任意这样的图 $G$ 是否都满足 $\\kappa(G)\\ge 2$？等价地，是否总能选出一个非空真子集 $S$，使 $S$ 外的每个等价类都至少有两个顶点？",
+          "title": "多重集反维数是否至少为二",
+          "value": "这个问题询问，在给定范围内的每个连通图中，能否选出一个顶点集，使其外部所有按距离多重集划分的等价类都至少含两个顶点。答案决定了论文对树证明的下界能否推广到所有这类图。"
+        }
+      }
+    }
+  }
 }
