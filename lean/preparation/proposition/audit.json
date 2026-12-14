@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n 等于三时纳入。n 等于二时，连通简单图只有 K₂，每个候选集的补集只有一个顶点，原文据此给出 κ(K₂) 等于一。",
+      "clause": "graph-domain",
+      "conclusion": "对每个符合图域的 G 继续要求存在见证集。",
+      "definitions": "SimpleGraph 用对称无自环的邻接关系表示无向简单图。同一对顶点的邻接是一个命题，因此没有重边。Fin n 的基数是 n。",
+      "dependencies": "使用 Fin 的基数、简单图同构对路径和距离的保持以及伴随的有限集合双射。",
+      "hypotheses": "要求 3 ≤ n 和 G.Connected，允许有环的一般有限简单连通图。",
+      "nonvacuity": "三顶点路径和三角形都符合图域。",
+      "quantifiers": "先全称量化自然数 n，再全称量化 Fin n 上的图。任一 n 顶点有限图可经顶点双射传送邻接关系到 Fin n。该重标号保持连通性、最短路长度、候选集和外部类大小，故两个方向的全称范围相同。",
+      "scope_and_credit": "README 第 18 行首句和 Target 第 17 行逐字对应。阶数限制由原作者在第三节第一小节给出，并为第六节第二项提问确定范围。 https://arxiv.org/html/2507.08433v1#S3.SS1.p3.1 https://arxiv.org/html/2507.08433v1#S6.I1.i2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集使每个顶点的距离多重集为空，唯一类大小为 n，与原文命题 5 的上界 n−1 冲突。全集的补集为空，按第二节第二小节无法取非空类族的最小值。补集仅有一个顶点的真子集仍属候选域，给出最小值一。",
+      "clause": "eligible-set",
+      "conclusion": "候选域与冻结题面的最大值取值域相同。",
+      "definitions": "Finset (Fin n) 对应有限顶点集的子集，每个元素至多出现一次。Finset.univ 是全顶点集，因此 S.Nonempty 和 S ≠ Finset.univ 恰好给出非空真子集。",
+      "dependencies": "使用 Finset 的成员关系、全集、非空性和有限补集。",
+      "hypotheses": "图的阶至少为三。非空提供至少一项距离，真子集保证补集中有顶点可形成等价类。",
+      "nonvacuity": "图中任取一个顶点可形成候选单点集。",
+      "quantifiers": "给定 n 和 G 后存在一个 S，同一个 S 用于其后所有外部顶点。",
+      "scope_and_credit": "README 第 18 行第二句和 Target 第 18 行逐字对应。真子集的解读来自原文第二节第二小节的非空类族，非空候选集的解读由命题 5 的上界确定。 https://arxiv.org/html/2507.08433v1#S2.SS2.p2.1 https://arxiv.org/html/2507.08433v1#Thmtheorem5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三顶点路径中取两端为 S，中点的距离多重集有两个一。若 v 属于 S，则它到自身贡献唯一的零。",
+      "clause": "distance-multiset",
+      "conclusion": "结果有 |S| 项并保留所有重复距离。其相等性允许对距离项重排。",
+      "definitions": "S.val 是 S 对应的不重复顶点多重集。通过 G.dist v 映射后，对任意自然数 r，r 的重数等于 S 中与 v 距离为 r 的顶点数。",
+      "dependencies": "使用 Mathlib 的 SimpleGraph.dist 和 Multiset.map。证明重数相等时可逐距离计数。",
+      "hypotheses": "图连通，因此 G.dist v s 在所用范围内是可达顶点间的最短路长度。若 v 在 S 外，则每项距离至少为一。",
+      "nonvacuity": "四顶点路径中取两端为 S，两内点到两端的距离顺序互换，但多重集相等。",
+      "quantifiers": "固定 G、S 和 v 后，对 S 中每个 s 取一次从 v 到 s 的距离。",
+      "scope_and_credit": "README 第 5 行的距离多重集定义和 Target 第 3 至 5 行逐字对应。定义 2 给出对所选各顶点的距离多重集。论文第二节第一小节回顾 Simanjuntak、Vetrík 和 Mulia 引入距离多重集表示的先前工作。 https://arxiv.org/html/2507.08433v1#Thmtheorem2 https://arxiv.org/html/2507.08433v1#S2.SS1.p4.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个 v 属于自己的类。补集为单点时该点精确形成一个单元素类。",
+      "clause": "outside-class",
+      "conclusion": "outsideClass 恰好是 C_S(v)。同类各代表给出同一集合，每个外部类都能由其中任一顶点代表。",
+      "definitions": "Finset.univ 与 S 的差集给出补集，filter 保留多重集相等的顶点。因此成员条件恰为 w 在补集中且 m_S(w)=m_S(v)。等号的自反、对称和传递性在补集上给出一个划分。",
+      "dependencies": "使用有限差集、过滤和多重集相等。距离多重集的零项把内部顶点与外部顶点分开。",
+      "hypotheses": "候选集为真子集，且取类的代表 v 在 S 外。",
+      "nonvacuity": "三顶点路径取中点为 S，则两端组成一个二元素类。",
+      "quantifiers": "给定外部代表 v，筛选所有外部顶点 w，使其距离多重集与 v 相同。最终命题检查外部的每个 v。",
+      "scope_and_credit": "README 第 6 行和 Target 第 7 至 11 行逐字对应。论文定义 2 的全顶点相等类对外部代表已自动落在补集内。第二节第二小节直接用补集上的等价类。 https://arxiv.org/html/2507.08433v1#Thmtheorem2 https://arxiv.org/html/2507.08433v1#S2.SS2.p2.1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "每个类至少含代表自身，且至多含 n−|S| 个顶点，因此固定 S 的最小值在一和 n−|S| 之间。遍历 S 可得原文命题 5 的上界 n−1。",
+      "clause": "minimum-maximum",
+      "conclusion": "若 κ(G) 至少为二，取到最大值的 S 的每个类都至少为二。反过来，任一满足逐类下界的 S 给出至少为二的最小值，故 κ(G) 也至少为二。Target 用该等价性消去数值极值。",
+      "definitions": "同一类的多个代表只重复同一个基数，按顶点取最小与按类取最小相同。对每个 S，定义 2 中最大的逐类下界 k 恰是该最小值。第二节第一小节定义 κ(G) 为所有可达 k 的最大值。",
+      "dependencies": "使用有限非空集合上的最小值与最大值，以及逐项不等式与最小值下界的等价性。",
+      "hypotheses": "有限非空的候选域和每个非空补集保证最大值与各最小值都存在并能取到。",
+      "nonvacuity": "在四顶点完全图中，S 含一个顶点时外部唯一类大小为三，S 含三个顶点时外部唯一类大小为一。第一个 S 给出下界见证。",
+      "quantifiers": "内层对给定 S 的所有外部顶点取类大小，外层在所有非空真子集上考察可达的内层最小值。",
+      "scope_and_credit": "README 第 7 至 8 行和 Target 第 18 至 19 行逐字对应。极值关系来自原作者对 κ(G) 与 k-MARS 的定义，并与命题 5 的范围相符。 https://arxiv.org/html/2507.08433v1#S2.SS1.p9.1 https://arxiv.org/html/2507.08433v1#S2.SS2.p2.1 https://arxiv.org/html/2507.08433v1#Thmtheorem5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "大小恰为二或大于二的类均符合条件。一个单元素外部类已足以使候选 S 失败。",
+      "clause": "universal-lower-bound",
+      "conclusion": "全文写成原问题的肯定命题。固定上游否证取十顶点连通图，对每个候选 S 找到一个单元素外部类，从而违反类大小下界。",
+      "definitions": "2 ≤ (outsideClass G S v).card 是含等号的类大小下界。原文的精确 2-MARS 还要求某个类大小为二，以使最小值等于二。",
+      "dependencies": "依赖图域、候选集、距离多重集、外部类和有限极值的对应。Solution.lean 固定导入 Trureturing 的 result，待核目录中的 Target 本身仅导入 Mathlib。",
+      "hypotheses": "图须满足阶数与连通前提。S 须非空且为真子集。此处考察全体外部类，候选 S 的大小只受真子集条件约束。",
+      "nonvacuity": "三顶点路径取中点给出恰为二的见证。所供十顶点图的每个候选集都失败，本地用最短路和距离多重集独立复算了全部 1022 个候选集。",
+      "quantifiers": "量词依次为对每个合格 n、对每个连通图 G、存在一个候选 S、对每个外部 v。S 可随 G 变化且对全体外部顶点同时成立。否定形式只需一个合格 G，对每个候选 S 找到一个外部单元素类，代表可随 S 变化。",
+      "scope_and_credit": "README 第 10 行和 Target 第 16 至 19 行逐字对应。论文六位作者提出第六节第二项主问并证明定理 6 的树下界。十顶点否证按固定实现归于 Trureturing。 https://arxiv.org/html/2507.08433v1#S6.I1.i2 https://arxiv.org/html/2507.08433v1#Thmtheorem6 https://github.com/the-omega-institute/trureturing/blob/e8aa522048bd135dcdcf2c22b59e209b92e9c9f5/D5/S3/Combinatorics/Graph/Distances/EstradaMorenoMultisetAntidimensionRefutation.lean#L167-L174",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d9fb003893460096852a7941d63e069db7858717dcffd21d9b9a2d2fe93604c",
+  "repository": "lean4human/L4H-20261214-145751-E785-ConnectedGraphMultisetAntidimensionAtLeastTwo",
+  "reviewer_operation": "site-review-5Y_rzuWtnUtFkgPq19VsWI9DFi-VL7Zj9wBMoIGUFQ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "登记修订 1，冻结提交 0f45abd84371ca368ee8bc4afc8be4887717118c。管理回执、审阅坐标及登记的永久题号和仓库相符。README 第 1、5 至 10、14、18 行分别匹配登记和业务原稿的英文标题、陈述、来源和假设。登记及业务原稿的中英文标题、陈述、来源和假设逐字相同。冻结 Target.lean 的全部 UTF-8 字节含末尾换行，与实施件 Target.lean 及登记快照及业务原稿解码后的 Lean 正文相同。SHA-256 为 d2bc5ff65a422d45e9cbf67979381c261fa0cc1df59400d141336e0ee9dcce26，与冻结坐标及交叉表一致。六条证据的 README 和 Lean 片段均按连续字节核对。\n\n论文原文使用 identity.json 指向的本地 HTML，SHA-256 b4b65b5743938f67521b8341dabc7e3d0ed4c09ea37a08590aa4f53595f51483，与 identity.json 和交叉表一致。第六节第二项末句为 “Is it true that $\\kappa(G)\\geq 2$ for any connected graph $G$?” 第三节第一小节先给出二顶点连通图的 κ 为一，再问至少三顶点的图是否满足该下界。冻结版据这两处保留连通性与阶数下界。紧邻主问的文字报告作者的计算中未发现 κ 为一的图，并提出更强的精确 k-MARS 判断。精确二要求最小类大小等于二，主问只要求可达最小类大小至少为二。第六节第三项另问 κ 等于二的图或树的刻画。 https://arxiv.org/html/2507.08433v1#S6.I1.i2 https://arxiv.org/html/2507.08433v1#S3.SS1.p3.1 https://arxiv.org/html/2507.08433v1#S6.I1.i3\n\n定义 2 的距离多重集以所选顶点逐项取距。原文先在全顶点集中定义同多重集的匿名集。对非空 S，内部顶点到自身贡献零，外部顶点到每个所选顶点的距离都为正，故外部代表的全图匿名集等于冻结版的补集内类。第二节第二小节直接用补集与最小类大小，要求类的数目至少为一。命题 5 给出 κ 至多为 n−1，排除了会给出类大小 n 的空集。由第二节第一小节对最大可达 k 的定义得到冻结版的最大最小式，再由有限性得到 Target 的存在式。 https://arxiv.org/html/2507.08433v1#Thmtheorem2 https://arxiv.org/html/2507.08433v1#S2.SS2.p2.1 https://arxiv.org/html/2507.08433v1#S2.SS1.p9.1 https://arxiv.org/html/2507.08433v1#Thmtheorem5\n\n论文首页六位署名作者按印刷次序为 Alejandro Estrada-Moreno、Elena Fernández、Dorota Kuziak、Manuel Muñoz-Márquez、Rolando Trujillo-Rasua 和 Ismael G. Yero。与冻结 README 的合称、登记 authors 以及引文 origin.proposers 相符。第一条引文的 open-as-of 日期 2025-07-11 对应第一版的提问。论文定理 6 给出至少三顶点的树的下界。第二条引文是 Trureturing 固定版本的 prior-solution，源文件注明图来自该项目的议题 #44208。归功限定于所核的固定材料。 https://arxiv.org/html/2507.08433v1 https://arxiv.org/html/2507.08433v1#Thmtheorem6 https://github.com/the-omega-institute/trureturing/blob/e8aa522048bd135dcdcf2c22b59e209b92e9c9f5/D5/S3/Combinatorics/Graph/Distances/EstradaMorenoMultisetAntidimensionRefutation.lean#L12-L17 https://github.com/the-omega-institute/trureturing/issues/44208\n\n核对了 identity.json 固定的四份 Trureturing 源件及交叉表中的实施件摘要。上游提交 e8aa522048bd135dcdcf2c22b59e209b92e9c9f5 的 Lean 源文件 SHA-256 为 dc67a88f653b1e71e0a741b05c40ec77e555bfcc904e1801a81c51dd423512b4。其第 25 至 41 行两项定义与冻结文件一致，命题声明只更换了名称。第 168 至 174 行的 result 声明为 ¬ claim，Solution.lean 指定该提交并将 result 用于 ¬ wishpool_target_prop。以源文件的 13 条无向边独立作广度优先搜索，核对全部 100 个距离表项。对 1022 个非空真子集逐个按排序距离多重集统计外部顶点，最小类大小均为一。交叉表所载 Lean 实施核验状态为 pending-server-ci。 https://github.com/the-omega-institute/trureturing/blob/e8aa522048bd135dcdcf2c22b59e209b92e9c9f5/D5/S3/Combinatorics/Graph/Distances/EstradaMorenoMultisetAntidimensionRefutation.lean#L24-L74 https://github.com/the-omega-institute/trureturing/blob/e8aa522048bd135dcdcf2c22b59e209b92e9c9f5/D5/S3/Combinatorics/Graph/Distances/EstradaMorenoMultisetAntidimensionRefutation.lean#L167-L174\n\n证据主体采用 Daugherty 猜想 6.2 已接受请求与 ProblemReviewInput 的共同结构。参考响应为 HTTP 200，对应披露回执的 outcome 为 accepted，随后审阅坐标为 submitted。审计的 supported 和各条 matches 表示来源与冻结目标的对应成立。",
+  "source_digest": "053912d052acce6e20c7897b1fb828f0b941802e9d4e7b4cdab79cc387a286d7",
+  "target_id": "proposition"
+}
